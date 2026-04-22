@@ -1,0 +1,36 @@
+<h1>Simple Pickleball Scheduler</h1>
+
+{% for court in courts %}
+    <h2>COURT: {{ court.name }}</h2>
+    <h3>Confirmed Schedules</h3>
+    <ul>
+    {% for schedule in court.schedule.all %}
+        <li>
+            {{ schedule.title }} : {{ schedule.start_time }} - {{ schedule.end_time }}
+        </li>
+    {% endfor %}
+    </ul>
+    <form method="POST" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+        {% csrf_token %}
+        <input name="court" type="hidden" value="{{ court.id }}" />   
+        <div style="display: flex; gap: 10px;">
+            <input name="title" type="text" placeholder="Title" style="width: 420px;" />
+        </div>
+        <div style="display: flex; gap: 20px; align-items: center; width: 420px;">
+            <div style="flex-grow: 1; flex-shrink: 0; display: flex; gap: 10px; align-items: center;">
+                <label for="start_time">Start:</label>
+                <input name="start_time" type="time" style="width: 100%;"/>
+            </div>
+            <div style="flex-grow: 1; flex-shrink: 0; display: flex; gap: 10px; align-items: center;">
+                <label for="end_time">End:</label>
+                <input name="end_time" type="time" style="width: 100%;"/>
+            </div>
+        </div>
+        <div>
+            <textarea name="notes" placeholder="notes..." style="width: 420px;"></textarea>
+        </div>
+        <button type="submit" style="width: 420px; cursor: pointer;">
+            Reserve Time Slot
+        </button>
+    </form>
+{% endfor %}

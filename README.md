@@ -120,6 +120,19 @@ When Django says that its a "batteries included" framework, they mean its a "bat
 
 Access the admin dashboard through the url 127.0.0.1:8000/admin
 
+The next step finishes the development of the application. In this step, we create a custom view. In it, we recursively display the courts and the schedules in them. We also created a form that the user can use to schedule their own appointment. The view requires users to be logged in, otherwise they are redirected to the admin page where they can log in using their credentials. 
+
+This step is by far contains more technical steps that were done (You can refer to the commits to see what was added). Essentially it boils down to these top level steps:
+
+1. Create the view, and add a handler for the POST method
+2. Create HTML template that will be rendered by the view
+3. Register the view inside the urls.py file
+
+Obviously, this application is full of flaws and can be improved but logically and aesthetically. So, as part of the development of the test, we can establish some know limitations:
+
+1. The users are all super admin so they can log in on the application
+2. The date for the scheduler is for tomorrow only
+
 This step of course starts with creating a virtual environment for the project.
 After which, the installation of python libraries I know I would use for the projecct. 
 
