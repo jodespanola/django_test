@@ -87,7 +87,38 @@ Django project, for those familiar with it, is a "batteries included" framework,
     python manage.py runserver
 ```
 
+This sets up a basic Django project, we also ran it to make sure that the project installed and was created correctly without any errors. For simplicity, we will use sqlite as our database.
 
+Speaking of database, lets start by creating models that will be used by the project. For a pickleball court scheduler, we will create the following models:
+
+1. Court
+2. Schedule
+
+* You can refer to the models in the repository for their fields. Django comes with a user already, we will just leverage it.
+
+Before proceeding on creating the model, lets create an app first that will run the scheduler. 
+
+```cmd
+    python manage.py startapp app
+```
+
+After the new app has been created, register it on the settings.py by adding it on the INSTALLED_APPS list. Then the models can now be created.
+
+Once all model have been created, we will create the table in our database that uses our models. Each model corresponds to one table, and each field corresponds to one column. 
+
+```cmd
+    python manage.py makemigrations
+    python manage.py migrate
+```
+
+When Django says that its a "batteries included" framework, they mean its a "batteries included" framework! We can easily see that the models were successfully migrated to our database with the included admin dashboard. Access it through a superuser account.
+
+```cmd
+    python manage.py createsuperuser
+    python manage.py runserver
+```
+
+Access the admin dashboard through the url 127.0.0.1:8000/admin
 
 This step of course starts with creating a virtual environment for the project.
 After which, the installation of python libraries I know I would use for the projecct. 
